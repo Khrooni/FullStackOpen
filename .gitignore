@@ -1,2 +1,3 @@
 local_experiments
 atlas-credentials.env
+.env
