@@ -1,13 +1,7 @@
-require('dotenv').config()
-
-// Fix my local DNS problems
-if (process.env.USE_CUSTOM_DNS === 'true') {
-  const dns = require('node:dns')
-  dns.setServers(['193.210.18.18'])
-}
-
 const express = require('express')
 const mongoose = require('mongoose')
+const config = require('./utils/config')
+const logger = require('./utils/logger')
 
 const app = express()
 
@@ -40,7 +34,6 @@ app.post('/api/blogs', (request, response) => {
   })
 })
 
-const PORT = 3003
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`)
+app.listen(config.PORT, () => {
+  logger.info(`Server running on port ${config.PORT}`)
 })
