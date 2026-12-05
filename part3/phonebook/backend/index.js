@@ -1,6 +1,6 @@
 require('dotenv').config()
 
-// Fix my local DNS problems. 
+// Fix my local DNS problems
 if (process.env.USE_CUSTOM_DNS === 'true') {
   const dns = require('node:dns')
   dns.setServers(['193.210.18.18'])
@@ -58,7 +58,7 @@ app.get('/api/persons/:id', (request, response, next) => {
 
 app.delete('/api/persons/:id', (request, response, next) => {
   Person.findByIdAndDelete(request.params.id)
-    .then(result => {
+    .then(() => {
       response.status(204).end()
     })
     .catch(error => next(error))
