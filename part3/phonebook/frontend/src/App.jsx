@@ -42,11 +42,15 @@ const App = () => {
         setNewNumber('')
       })
       .catch(error => {
-        showNotification(
-          `Information of ${existingPerson.name} has already been removed from server`,
-          'error'
-        )
-        setPersons(persons.filter(person => person.id !== existingPerson.id))
+        if (error.response.status === 400) {
+          showNotification(error.response.data.error, 'error')
+        } else {
+          showNotification(
+            `Information of ${existingPerson.name} has already been removed from server`,
+            'error'
+          )
+          setPersons(persons.filter(person => person.id !== existingPerson.id))
+        }
       })
   }
 

@@ -1,4 +1,11 @@
 require('dotenv').config()
+
+// Fix my local DNS problems. 
+if (process.env.USE_CUSTOM_DNS === 'true') {
+  const dns = require('node:dns')
+  dns.setServers(['193.210.18.18'])
+}
+
 const express = require('express')
 const morgan = require('morgan')
 const Person = require('./models/person')
@@ -109,6 +116,8 @@ const errorHandler = (error, request, response, next) => {
 
   if (error.name === 'CastError') {
     return response.status(400).send({ error: 'malformatted id' })
+  } else if (error.name === 'ValidationError') {
+    return response.status(400).json({ error: error.message })
   }
 
   next(error)
