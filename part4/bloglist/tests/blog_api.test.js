@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/js/linebreak-style */
 const assert = require('node:assert')
 const { test, after, beforeEach, describe  } = require('node:test')
 const mongoose = require('mongoose')
@@ -6,13 +5,23 @@ const supertest = require('supertest')
 const helper = require('./test_helper')
 const app = require('../app')
 const Blog = require('../models/blog')
+const User = require('../models/user')
 
 const api = supertest(app)
 
 describe('when there are initially some blogs saved', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
+    await User.deleteMany({})
+
     await Blog.insertMany(helper.initialBlogs)
+
+    const user = new User({
+      username: 'testuser',
+      passwordHash: 'passwordhash'
+    })
+
+    await user.save()
   })
 
   test('blogs are returned as json', async () => {
