@@ -112,7 +112,7 @@ describe('favorite blog', () => {
 
     const result = listHelper.favoriteBlog(blogsWithTiedFavorites)
 
-    assert.ok(blogsWithTiedFavorites.slice(0, 2).includes(result))
+    assert(blogsWithTiedFavorites.slice(0, 2).includes(result))
   })
 })
 

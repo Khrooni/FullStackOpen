@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/js/linebreak-style */
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
 

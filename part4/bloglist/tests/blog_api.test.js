@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/js/linebreak-style */
 const assert = require('node:assert')
 const { test, after, beforeEach, describe  } = require('node:test')
 const mongoose = require('mongoose')
@@ -33,7 +34,7 @@ describe('when there are initially some blogs saved', () => {
       const response = await api.get('/api/blogs')
 
       response.body.forEach(blog => {
-        assert.ok(blog.id)
+        assert(blog.id)
         assert.strictEqual(blog._id, undefined)
       })
     })
