@@ -1,7 +1,6 @@
 # FullStackOpen
 
-Repository for Full stack open course.
-
+Repository for [Full stack open course](https://fullstackopen.com/en/) parts 0-5.
 
 # Phonebook backend deployment (Exercise 3.10)
 
