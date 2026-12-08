@@ -2,8 +2,9 @@ const jwt = require('jsonwebtoken')
 const bcrypt = require('bcryptjs')
 const loginRouter = require('express').Router()
 const User = require('../models/user')
+const { requestBodyChecker } = require('../utils/middleware')
 
-loginRouter.post('/', async (request, response) => {
+loginRouter.post('/', requestBodyChecker, async (request, response) => {
   const { username, password } = request.body
 
   const user = await User.findOne({ username })
@@ -22,7 +23,11 @@ loginRouter.post('/', async (request, response) => {
     id: user._id,
   }
 
-  const token = jwt.sign(userForToken, process.env.SECRET)
+  const token = jwt.sign(
+    userForToken, 
+    process.env.SECRET,
+    { expiresIn: 60*60 }
+  )
 
   response
     .status(200)

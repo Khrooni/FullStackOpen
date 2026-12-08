@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs')
 const usersRouter = require('express').Router()
 const User = require('../models/user')
+const { requestBodyChecker } = require('../utils/middleware')
 
 usersRouter.get('/', async (request, response) => {
   const users = await User
@@ -10,7 +11,7 @@ usersRouter.get('/', async (request, response) => {
   response.json(users)
 })
 
-usersRouter.post('/', async (request, response) => {
+usersRouter.post('/', requestBodyChecker, async (request, response) => {
   const { username, name, password } = request.body
 
   if (!username || !password) {
