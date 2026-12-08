@@ -16,6 +16,31 @@ const initialBlogs = [
   }
 ]
 
+const newBlog = {
+  title: 'Test blog',
+  author: 'Test author',
+  url: 'https://reactpatterns.com/',
+  likes: 10
+}
+
+const newBlogWithoutLikes = {
+  title: 'Test blog',
+  author: 'Test author',
+  url: 'https://reactpatterns.com/'
+}
+
+const newBlogWithoutTitle = {
+  author: 'Test author',
+  url: 'https://reactpatterns.com/',
+  likes: 10
+}
+
+const newBlogWithoutUrl = {
+  title: 'Test blog',
+  author: 'Test author',
+  likes: 10
+}
+
 const nonExistingId = async () => {
   const blog = new Blog({
     title: 'Deleted blog',
@@ -44,5 +69,9 @@ module.exports = {
   initialBlogs,
   blogsInDb,
   nonExistingId,
-  usersInDb
+  usersInDb,
+  newBlog,
+  newBlogWithoutLikes,
+  newBlogWithoutTitle,
+  newBlogWithoutUrl,
 }

@@ -24,7 +24,7 @@ loginRouter.post('/', requestBodyChecker, async (request, response) => {
   }
 
   const token = jwt.sign(
-    userForToken, 
+    userForToken,
     process.env.SECRET,
     { expiresIn: 60*60 }
   )
