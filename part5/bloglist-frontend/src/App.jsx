@@ -188,7 +188,7 @@ const App = () => {
                 handleDelete={handleDelete}
                 user={user}
               />
-          )}
+            )}
         </div>
       )}
     </div>
