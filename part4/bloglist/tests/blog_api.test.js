@@ -289,6 +289,9 @@ describe('when there are initially some blogs saved', () => {
       assert.strictEqual(blogsAtEnd[0].likes, blogToUpdate.likes)
     })
 
+    // TODO: implement better user validation. This had to be removed so that users
+    // can like the posts of users other than themselves.
+    /*
     test('fails with status code 401 if user is not the creator of the blog', async () => {
       const blogsAtStart = await helper.blogsInDb()
       const blogToUpdate = blogsAtStart[0]
@@ -325,6 +328,7 @@ describe('when there are initially some blogs saved', () => {
 
       assert.strictEqual(blogsAtEnd[0].likes, blogToUpdate.likes)
     })
+    */
   })
 })
 

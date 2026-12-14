@@ -43,16 +43,18 @@ blogsRouter.delete('/:id', userExtractor, async (request, response) => {
 
 blogsRouter.put('/:id', userExtractor, requestBodyChecker, async (request, response) => {
   const { title, author, url, likes } = request.body
-  const user = request.user
+  // const user = request.user
 
   const blog = await Blog.findById(request.params.id)
   if (!blog) {
     return response.status(404).end()
   }
 
-  if (blog.user.toString() !== user._id.toString()) {
-    return response.status(401).json({ error: 'invalid permissions' })
-  }
+  // TODO: implement better user validation. This had to be removed so that users
+  // can like the posts of users other than themselves.
+  // if (blog.user.toString() !== user._id.toString()) {
+  //   return response.status(401).json({ error: 'invalid permissions' })
+  // }
 
   blog.title = title
   blog.author = author
