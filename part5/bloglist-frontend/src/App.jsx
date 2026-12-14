@@ -91,6 +91,27 @@ const App = () => {
     ))
   }
 
+  const handleDelete = async (blog) => {
+    const confirmDelete = window.confirm(
+      `Remove blog "${blog.title}" by ${blog.author}?`
+    )
+
+    if (confirmDelete) {
+      try {
+        await blogService.remove(blog.id)
+
+        setBlogs(blogs.filter(oldBlog => oldBlog.id !== blog.id))
+
+        showNotification(`Blog "${blog.title}" removed`)
+      } catch (error) {
+        showNotification(
+          error.response?.data?.error || 'Failed to remove blog',
+          'error'
+        )
+      }
+    }
+  }
+
   const addBlog = async (newBlog) => {
     try {
       const createdBlog = await blogService.create(newBlog)
@@ -157,8 +178,16 @@ const App = () => {
             <BlogForm createBlog={addBlog} />
           </Togglable>
 
-          {blogs.map(blog =>
-            <Blog key={blog.id} blog={blog} handleLike={handleLike} />
+          {[...blogs]
+            .sort((blog1, blog2) => blog2.likes - blog1.likes)
+            .map(blog =>
+              <Blog
+                key={blog.id}
+                blog={blog}
+                handleLike={handleLike}
+                handleDelete={handleDelete}
+                user={user}
+              />
           )}
         </div>
       )}
