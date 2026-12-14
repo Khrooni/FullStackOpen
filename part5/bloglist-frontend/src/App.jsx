@@ -77,6 +77,20 @@ const App = () => {
     showNotification('Successfully logged out')
   }
 
+  const handleLike = async (blog) => {
+    const updatedBlog = {
+      ...blog,
+      likes: blog.likes + 1,
+      user: blog.user.id
+    }
+
+    const returnedBlog = await blogService.update(blog.id, updatedBlog)
+
+    setBlogs(blogs.map(oldBlog =>
+      oldBlog.id === blog.id ? returnedBlog : oldBlog
+    ))
+  }
+
   const addBlog = async (newBlog) => {
     try {
       const createdBlog = await blogService.create(newBlog)
@@ -144,7 +158,7 @@ const App = () => {
           </Togglable>
 
           {blogs.map(blog =>
-            <Blog key={blog.id} blog={blog} />
+            <Blog key={blog.id} blog={blog} handleLike={handleLike} />
           )}
         </div>
       )}
