@@ -15,13 +15,13 @@ const Blog = ({ blog, handleLike, handleDelete, user }) => {
   const showWhenVisible = { display: visible ? '' : 'none' }
 
   return (
-    <div style={blogStyle}>
-      <div style={hideWhenVisible}>
+    <div className="blog" style={blogStyle}>
+      <div className="blog-summary" style={hideWhenVisible}>
         {blog.title} {blog.author}
         <button onClick={() => setVisible(true)}>view</button>
       </div>
 
-      <div style={showWhenVisible}>
+      <div className="blog-details" style={showWhenVisible}>
         {blog.title} {blog.author}
         <button onClick={() => setVisible(false)}>hide</button>
         <div>{blog.url}</div>
