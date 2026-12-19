@@ -16,39 +16,54 @@ const blog = {
 const user = {
   username: 'testUser'
 }
+
+const otherUser = {
+  username: 'otherUser'
+}
+
 describe('Blog component', () => {
-  test('renders title and author, but not URL or likes by default', () => {
+  test('renders blog information and likes to unauthenticated users, but no buttons', () => {
     render(
       <Blog
         blog={blog}
-        user={user}
+        user={null}
         handleLike={() => {}}
         handleDelete={() => {}}
       />
     )
 
-    expect(screen.getAllByText('Test blog Test author')[0]).toBeVisible()
-    expect(screen.getByText('https://testblog.com')).not.toBeVisible()
-    expect(screen.getByText('5 likes')).not.toBeVisible()
-  })
-
-  test('blog\'s URL and number of likes are shown when the button controlling the shown details has been clicked', async () => {
-    render(
-      <Blog
-        blog={blog}
-        user={user}
-        handleLike={() => {}}
-        handleDelete={() => {}}
-      />
-    )
-
-    const userEventClicker = userEvent.setup()
-    const button = screen.getByText('view')
-
-    await userEventClicker.click(button)
-
+    expect(screen.getByText('Test author: Test blog')).toBeVisible()
     expect(screen.getByText('https://testblog.com')).toBeVisible()
     expect(screen.getByText('5 likes')).toBeVisible()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  test('renders only the like button to an authenticated user who is not the creator', () => {
+    render(
+      <Blog
+        blog={blog}
+        user={otherUser}
+        handleLike={() => {}}
+        handleDelete={() => {}}
+      />
+    )
+
+    expect(screen.getByText('like')).toBeVisible()
+    expect(screen.queryByText('remove')).not.toBeInTheDocument()
+  })
+
+  test('renders the delete button to the creator of the blog', () => {
+    render(
+      <Blog
+        blog={blog}
+        user={user}
+        handleLike={() => {}}
+        handleDelete={() => {}}
+      />
+    )
+
+    expect(screen.getByText('like')).toBeVisible()
+    expect(screen.getByText('remove')).toBeVisible()
   })
 
   test('like button is clicked twice', async () => {
@@ -64,7 +79,6 @@ describe('Blog component', () => {
     )
 
     const userEventClicker = userEvent.setup()
-    await userEventClicker.click(screen.getByText('view'))
 
     const likeButton = screen.getByText('like')
     await userEventClicker.click(likeButton)
