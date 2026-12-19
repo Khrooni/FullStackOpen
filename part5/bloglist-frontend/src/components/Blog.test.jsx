@@ -32,7 +32,8 @@ describe('Blog component', () => {
       />
     )
 
-    expect(screen.getByText('Test author: Test blog')).toBeVisible()
+    expect(screen.getByText('Test blog')).toBeVisible()
+    expect(screen.getByText('by Test author')).toBeVisible()
     expect(screen.getByText('https://testblog.com')).toBeVisible()
     expect(screen.getByText('5 likes')).toBeVisible()
     expect(screen.queryByRole('button')).not.toBeInTheDocument()

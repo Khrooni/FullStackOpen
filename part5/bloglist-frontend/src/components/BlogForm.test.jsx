@@ -9,9 +9,9 @@ describe('BlogForm', () => {
 
     render(<BlogForm createBlog={mockHandler} />)
 
-    const titleInput = screen.getByLabelText('Title:')
-    const authorInput = screen.getByLabelText('Author:')
-    const urlInput = screen.getByLabelText('URL:')
+    const titleInput = screen.getByLabelText('title')
+    const authorInput = screen.getByLabelText('author')
+    const urlInput = screen.getByLabelText('url')
 
     await userEventClicker.type(titleInput, 'Test blog')
     await userEventClicker.type(authorInput, 'Test author')

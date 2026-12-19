@@ -1,11 +1,13 @@
 
 import { useState, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useNavigate, useMatch } from 'react-router-dom'
+import { Container } from '@mui/material'
 
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import BlogList from './components/BlogList'
 import LoginForm from './components/LoginForm'
+import NavigationBar from './components/NavigationBar'
 import Notification from './components/Notification'
 import blogService from './services/blogs'
 import loginService from './services/login'
@@ -23,10 +25,6 @@ const App = () => {
   const blog = match
     ? blogs.find(blog => blog.id === match.params.id)
     : null
-
-  const padding = {
-    padding: 5
-  }
 
   const showNotification = (message, type = 'success') => {
     setNotification({ message, type })
@@ -140,49 +138,44 @@ const App = () => {
   }
 
   return (
-    <div>
+    <Container>
       <div>
-        <Link style={padding} to="/">blogs</Link>
-        {user && <Link style={padding} to="/create">new blog</Link>}
-        {user
-          ? <button style={padding} onClick={handleLogout}>logout</button>
-          : <Link style={padding} to="/login">login</Link>
-        }
-      </div>
+        <NavigationBar user={user} handleLogout={handleLogout} />
 
-      <Notification notification={notification} />
+        <Notification notification={notification} />
 
-      <Routes>
-        <Route path="/" element={<BlogList blogs={blogs} />} />
+        <Routes>
+          <Route path="/" element={<BlogList blogs={blogs} />} />
 
-        <Route path="/create" element={
-          user
-            ? <BlogForm createBlog={addBlog} />
-            : <Navigate replace to="/login" />
-        } />
+          <Route path="/create" element={
+            user
+              ? <BlogForm createBlog={addBlog} />
+              : <Navigate replace to="/login" />
+          } />
 
-        <Route path="/login" element={
-          user
-            ? <Navigate replace to="/" />
-            : <LoginForm
-              username={username}
-              password={password}
-              handleUsernameChange={({ target }) => setUsername(target.value)}
-              handlePasswordChange={({ target }) => setPassword(target.value)}
-              handleSubmit={handleLogin}
+          <Route path="/login" element={
+            user
+              ? <Navigate replace to="/" />
+              : <LoginForm
+                username={username}
+                password={password}
+                handleUsernameChange={({ target }) => setUsername(target.value)}
+                handlePasswordChange={({ target }) => setPassword(target.value)}
+                handleSubmit={handleLogin}
+              />
+          } />
+
+          <Route path="/blogs/:id" element={
+            <Blog
+              blog={blog}
+              handleLike={handleLike}
+              handleDelete={handleDelete}
+              user={user}
             />
-        } />
-
-        <Route path="/blogs/:id" element={
-          <Blog
-            blog={blog}
-            handleLike={handleLike}
-            handleDelete={handleDelete}
-            user={user}
-          />
-        } />
-      </Routes>
-    </div>
+          } />
+        </Routes>
+      </div>
+    </Container>
   )
 }
 
