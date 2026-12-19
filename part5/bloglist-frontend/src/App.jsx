@@ -1,11 +1,12 @@
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
+import { Routes, Route, Link, Navigate, useNavigate, useMatch } from 'react-router-dom'
 
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
+import BlogList from './components/BlogList'
 import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
-import Togglable from './components/Togglable'
 import blogService from './services/blogs'
 import loginService from './services/login'
 
@@ -16,7 +17,16 @@ const App = () => {
   const [user, setUser] = useState(null)
   const [notification, setNotification] = useState(null)
 
-  const blogFormRef = useRef()
+  const navigate = useNavigate()
+
+  const match = useMatch('/blogs/:id')
+  const blog = match
+    ? blogs.find(blog => blog.id === match.params.id)
+    : null
+
+  const padding = {
+    padding: 5
+  }
 
   const showNotification = (message, type = 'success') => {
     setNotification({ message, type })
@@ -41,10 +51,8 @@ const App = () => {
       setBlogs(blogs)
     }
 
-    if (user) {
-      getBlogs()
-    }
-  }, [user])
+    getBlogs()
+  }, [])
 
   const handleLogin = async (event) => {
     event.preventDefault()
@@ -62,6 +70,7 @@ const App = () => {
       setPassword('')
 
       showNotification(`Successfully logged in as ${loggedInUser.name}`)
+      navigate('/')
     } catch (error) {
       showNotification(
         error.response?.data?.error || 'Wrong username or password',
@@ -74,8 +83,8 @@ const App = () => {
     window.localStorage.removeItem('loggedBlogappUser')
     blogService.setToken(null)
     setUser(null)
-    setBlogs([])
     showNotification('Successfully logged out')
+    navigate('/')
   }
 
   const handleLike = async (blog) => {
@@ -104,6 +113,7 @@ const App = () => {
         setBlogs(blogs.filter(oldBlog => oldBlog.id !== blog.id))
 
         showNotification(`Blog "${blog.title}" removed`)
+        navigate('/')
       } catch (error) {
         showNotification(
           error.response?.data?.error || 'Failed to remove blog',
@@ -119,9 +129,8 @@ const App = () => {
 
       setBlogs(blogs.concat(createdBlog))
 
-      blogFormRef.current.toggleVisibility()
-
       showNotification(`A new blog "${createdBlog.title}" added`)
+      navigate('/')
     } catch (error) {
       showNotification(
         error.response?.data?.error || 'Failed to create blog',
@@ -130,47 +139,49 @@ const App = () => {
     }
   }
 
-
   return (
     <div>
+      <div>
+        <Link style={padding} to="/">blogs</Link>
+        {user && <Link style={padding} to="/create">new blog</Link>}
+        {user
+          ? <button style={padding} onClick={handleLogout}>logout</button>
+          : <Link style={padding} to="/login">login</Link>
+        }
+      </div>
+
       <Notification notification={notification} />
 
-      {!user && (
-        <LoginForm
-          username={username}
-          password={password}
-          handleUsernameChange={({ target }) => setUsername(target.value)}
-          handlePasswordChange={({ target }) => setPassword(target.value)}
-          handleSubmit={handleLogin}
-        />
-      )}
+      <Routes>
+        <Route path="/" element={<BlogList blogs={blogs} />} />
 
-      {user && (
-        <div>
-          <h2>Blogs</h2>
+        <Route path="/create" element={
+          user
+            ? <BlogForm createBlog={addBlog} />
+            : <Navigate replace to="/login" />
+        } />
 
-          <p>
-            {user.name} logged in
-            <button onClick={handleLogout}>logout</button>
-          </p>
+        <Route path="/login" element={
+          user
+            ? <Navigate replace to="/" />
+            : <LoginForm
+              username={username}
+              password={password}
+              handleUsernameChange={({ target }) => setUsername(target.value)}
+              handlePasswordChange={({ target }) => setPassword(target.value)}
+              handleSubmit={handleLogin}
+            />
+        } />
 
-          <Togglable buttonLabel="create new blog" ref={blogFormRef}>
-            <BlogForm createBlog={addBlog} />
-          </Togglable>
-
-          {[...blogs]
-            .sort((blog1, blog2) => blog2.likes - blog1.likes)
-            .map(blog =>
-              <Blog
-                key={blog.id}
-                blog={blog}
-                handleLike={handleLike}
-                handleDelete={handleDelete}
-                user={user}
-              />
-            )}
-        </div>
-      )}
+        <Route path="/blogs/:id" element={
+          <Blog
+            blog={blog}
+            handleLike={handleLike}
+            handleDelete={handleDelete}
+            user={user}
+          />
+        } />
+      </Routes>
     </div>
   )
 }

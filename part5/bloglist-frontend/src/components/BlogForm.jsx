@@ -22,12 +22,12 @@ const BlogForm = ({ createBlog }) => {
 
   return (
     <div>
-      <h2>create new</h2>
+      <h2>Create a new blog</h2>
 
       <form onSubmit={addBlog}>
         <div>
           <label>
-            title
+            Title:
             <input
               type="text"
               value={title}
@@ -37,7 +37,7 @@ const BlogForm = ({ createBlog }) => {
         </div>
         <div>
           <label>
-            author
+            Author:
             <input
               type="text"
               value={author}
@@ -47,7 +47,7 @@ const BlogForm = ({ createBlog }) => {
         </div>
         <div>
           <label>
-            url
+            URL:
             <input
               type="text"
               value={url}
